@@ -11,8 +11,10 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid trip details" }, { status: 400 });
   }
 
+  const { destination } = input.data;
+
   if (!process.env.OPENAI_API_KEY) {
-    return Response.json({ itinerary: demoTrip(input.data), demo: true });
+    return Response.json({ itinerary: { ...demoTrip(input.data), destination }, demo: true });
   }
 
   try {
@@ -26,7 +28,7 @@ export async function POST(request: Request) {
     });
 
     if (!response.output_parsed) throw new Error("Empty AI response");
-    return Response.json({ itinerary: response.output_parsed, demo: false });
+    return Response.json({ itinerary: { ...response.output_parsed, destination }, demo: false });
   } catch (error) {
     console.error(error);
     return Response.json({ error: "Could not generate the trip. Please try again." }, { status: 502 });

@@ -1,6 +1,12 @@
 import type { Itinerary } from "@/lib/itinerarySchema";
+import PlacesMap from "./PlacesMap";
 
-type Props = { plan: Itinerary; demo: boolean; budget: number; currency: string };
+type Props = {
+  plan: Itinerary & { destination?: string };
+  demo: boolean;
+  budget: number;
+  currency: string;
+};
 
 const card = "rounded-2xl border border-slate-100 p-5 shadow-sm";
 
@@ -17,7 +23,7 @@ export default function ItineraryView({ plan, demo, budget, currency }: Props) {
     <section className="mt-10 space-y-4">
       <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
         {demo ? "DEMO MODE: sample data, not real recommendations." : "AI-generated plan."} Costs are
-        estimates and places are not yet verified.
+        estimates and itinerary places are not verified.
       </p>
       <h2 className="text-2xl font-bold">{plan.summary}</h2>
       <p>{plan.destinationInfo}</p>
@@ -52,6 +58,8 @@ export default function ItineraryView({ plan, demo, budget, currency }: Props) {
           </ul>
         </div>
       ))}
+
+      {plan.destination && <PlacesMap destination={plan.destination} />}
     </section>
   );
 }
